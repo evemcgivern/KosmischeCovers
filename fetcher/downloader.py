@@ -4,9 +4,13 @@ from io import BytesIO
 import re
 from bs4 import BeautifulSoup
 
-# Discogs API credentials
-# Use a Personal Access Token (recommended for personal scripts)
-DISCOGS_TOKEN = "KofDHjxFdsaoOGCvTbztGerlmrGyZJfCKBVWRCYX" # Replace with your actual token
+# Discogs API credentials: set DISCOGS_TOKEN in your environment or .env file.
+# Create a Personal Access Token at https://www.discogs.com/settings/developers
+from dotenv import load_dotenv
+load_dotenv()
+DISCOGS_TOKEN = os.environ.get("DISCOGS_TOKEN")
+if not DISCOGS_TOKEN:
+    raise SystemExit("DISCOGS_TOKEN is not set. Add it to your .env file (see .env.example).")
 
 # A proper user agent is REQUIRED by Discogs API
 USER_AGENT = "KosmischeCovers/1.0 +https://github.com/evemcgivern/KosmischeCovers"

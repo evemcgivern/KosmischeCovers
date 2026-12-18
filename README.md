@@ -88,11 +88,16 @@ If you would rather not wait, train your own with the steps below.
    mkdir -p data/album_covers data/augment/train data/augment/validation
    ```
 
-4. **Add your Hugging Face token (optional)**
+4. **Add your tokens (optional)**
+
+   Copy `.env.example` to `.env` and fill in what you need. `.env` is git-ignored, so never commit it.
 
    ```bash
-   echo "HF_TOKEN=your_huggingface_token_here" > .env
+   cp .env.example .env
    ```
+
+   - `HF_TOKEN`: Hugging Face token, for loading the gated model.
+   - `DISCOGS_TOKEN`: Discogs personal access token, only for `fetcher/downloader.py`. Create one at <https://www.discogs.com/settings/developers>.
 
 ## Train your own model
 
@@ -184,5 +189,7 @@ python -m pytest tests
 - **"Gated repo" or 401 when loading the model:** request access on the model page, then run `huggingface-cli login`.
 
 ## Security
+
+Never commit tokens. Secret scanning runs on every push and pull request.
 
 Report security problems privately. See [SECURITY.md](SECURITY.md).
