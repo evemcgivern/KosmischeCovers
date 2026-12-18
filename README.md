@@ -4,6 +4,8 @@
 [![PyTorch](https://img.shields.io/badge/PyTorch-%E2%89%A52.0-ee4c2c?logo=pytorch&logoColor=white)](https://pytorch.org/)
 [![Diffusers](https://img.shields.io/badge/%F0%9F%A4%97%20Diffusers-%E2%89%A50.24-yellow)](https://github.com/huggingface/diffusers)
 [![Model on Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20model-kilbey1%2Fstoner--psych--lora-orange)](https://huggingface.co/kilbey1/stoner-psych-lora)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/evemcgivern/KosmischeCovers/badge)](https://scorecard.dev/viewer/?uri=github.com/evemcgivern/KosmischeCovers)
+[![Model downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fhuggingface.co%2Fapi%2Fmodels%2Fkilbey1%2Fstoner-psych-lora%3Fexpand%255B%255D%3DdownloadsAllTime&query=%24.downloadsAllTime&label=model%20downloads&logo=huggingface&logoColor=white)](https://huggingface.co/kilbey1/stoner-psych-lora)
 [![Last commit](https://img.shields.io/github/last-commit/evemcgivern/KosmischeCovers)](https://github.com/evemcgivern/KosmischeCovers/commits/main)
 [![Security policy](https://img.shields.io/badge/security-policy-green)](SECURITY.md)
 
