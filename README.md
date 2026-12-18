@@ -7,6 +7,7 @@
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/evemcgivern/KosmischeCovers/badge)](https://scorecard.dev/viewer/?uri=github.com/evemcgivern/KosmischeCovers)
 [![Model downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fhuggingface.co%2Fapi%2Fmodels%2Fkilbey1%2Fstoner-psych-lora%3Fexpand%255B%255D%3DdownloadsAllTime&query=%24.downloadsAllTime&label=model%20downloads&logo=huggingface&logoColor=white)](https://huggingface.co/kilbey1/stoner-psych-lora)
 [![Last commit](https://img.shields.io/github/last-commit/evemcgivern/KosmischeCovers)](https://github.com/evemcgivern/KosmischeCovers/commits/main)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Security policy](https://img.shields.io/badge/security-policy-green)](SECURITY.md)
 
 KosmischeCovers is an open-source machine learning project that generates psychedelic album cover art inspired by the 1970s German "kosmische" (cosmic) rock movement. It covers the full pipeline: dataset preparation, data augmentation, model training, and inference with a fine-tuned Stable Diffusion model. It is for researchers, artists, and hobbyists interested in generative art, music culture, and AI.
@@ -189,6 +190,10 @@ python -m pytest tests
 - **Missing files:** make sure all the data directories from Setup exist.
 - **API errors:** check the token in your `.env` file.
 - **"Gated repo" or 401 when loading the model:** request access on the model page, then run `huggingface-cli login`.
+
+## License
+
+The code is released under the [MIT License](LICENSE). The album covers in `covers/` belong to their respective rights holders and are not covered by it.
 
 ## Security
 
