@@ -7,7 +7,7 @@ accelerate>=0.20.0    # Helps with diffusers model loading
 peft>=0.7.0           # Parameter-Efficient Fine-Tuning support for LoRA
 
 # Hugging Face Hub and environment variable support
-huggingface_hub>=0.20.3
+huggingface_hub>=2.7.0
 python-dotenv>=1.2.4
 
 # Image processing
