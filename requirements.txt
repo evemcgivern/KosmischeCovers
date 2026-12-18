@@ -8,7 +8,7 @@ peft>=0.7.0           # Parameter-Efficient Fine-Tuning support for LoRA
 
 # Hugging Face Hub and environment variable support
 huggingface_hub>=0.20.3
-python-dotenv>=1.0.0
+python-dotenv>=1.2.4
 
 # Image processing
 Pillow>=10.0.0
