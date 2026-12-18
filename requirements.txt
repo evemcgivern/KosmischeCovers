@@ -27,3 +27,4 @@ ipython>=8.10.0
 
 # Testing
 pytest>=9.0.3
+hypothesis>=6.100.0
