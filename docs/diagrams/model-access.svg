@@ -1,0 +1,69 @@
+<svg viewBox="0 0 960 620" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="model-access-title model-access-desc">
+        <title id="model-access-title">Getting a model to generate covers</title>
+        <desc id="model-access-desc">Use the gated pretrained model after requesting access and logging in, or train your own and load it locally; both paths end in a generated cover.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+
+          <!-- OPTIONAL: dot-pattern background. Uncomment the <pattern> and the second <rect> below if you want the dotted paper look. -->
+          <!--
+          <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+            <circle cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/>
+          </pattern>
+          -->
+        </defs>
+
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+        <!-- <rect width="100%" height="100%" fill="url(#dots)" opacity="0.55"/> -->
+
+        <path d="M380 80 V120" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M300 160 H260" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="266.0" y="140" width="28" height="12" rx="2" fill="#f5f5f5"/>
+<text x="280" y="149" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">YES</text>
+<path d="M460 160 H500" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="468.0" y="140" width="24" height="12" rx="2" fill="#f5f5f5"/>
+<text x="480" y="149" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">NO</text>
+<path d="M180 190 V250" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M100 290 H68 Q60 290 60 282 V168 Q60 160 68 160 H100" fill="none" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<rect x="18.0" y="218" width="34" height="12" rx="2" fill="#f5f5f5"/>
+<text x="35" y="227" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">WAIT</text>
+<path d="M180 330 V390" fill="none" stroke="#bf4520" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+<rect x="190.0" y="352" width="28" height="12" rx="2" fill="#f5f5f5"/>
+<text x="204" y="361" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">YES</text>
+<path d="M180 450 V487 Q180 495 188 495 H300" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M580 190 V250" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M580 310 V487 Q580 495 572 495 H460" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="300" y="40" width="160" height="40" rx="20" fill="#f5f5f5"/><rect x="300" y="40" width="160" height="40" rx="20" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="380" y="64" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Want a cover</text>
+<polygon points="380,120 460,160 380,200 300,160" fill="#f5f5f5"/><polygon points="380,120 460,160 380,200 300,160" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="380" y="164" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Pretrained?</text>
+<rect x="100" y="130" width="160" height="60" rx="6" fill="#f5f5f5"/>
+<rect x="100" y="130" width="160" height="60" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="180.0" y="162.0" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Request access</text>
+<text x="180.0" y="178.0" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">huggingface.co/kilbey1</text>
+<rect x="500" y="130" width="160" height="60" rx="6" fill="#f5f5f5"/>
+<rect x="500" y="130" width="160" height="60" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="580.0" y="162.0" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Train your own</text>
+<text x="580.0" y="178.0" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">see training pipeline</text>
+<polygon points="180,250 260,290 180,330 100,290" fill="#f5f5f5"/><polygon points="180,250 260,290 180,330 100,290" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+<text x="180" y="294" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Approved?</text>
+<rect x="100" y="390" width="160" height="60" rx="6" fill="#f5f5f5"/>
+<rect x="100" y="390" width="160" height="60" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="180.0" y="422.0" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Log in</text>
+<text x="180.0" y="438.0" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">huggingface-cli login</text>
+<rect x="500" y="250" width="160" height="60" rx="6" fill="#f5f5f5"/>
+<rect x="500" y="250" width="160" height="60" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+<text x="580.0" y="282.0" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Load local model</text>
+<text x="580.0" y="298.0" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">models/stoner-psych-lora</text>
+<rect x="300" y="470" width="160" height="50" rx="25" fill="#f5f5f5"/><rect x="300" y="470" width="160" height="50" rx="25" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="380" y="492" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Generate cover</text><text x="380" y="508" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">pipe(prompt)</text>
+<line x1="30" y1="568" x2="930" y2="568" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+<text x="30" y="584" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">LEGEND</text>
+<rect x="110" y="576" width="14" height="10" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="130" y="584" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">Step / start / end</text>
+<rect x="257" y="576" width="14" height="10" rx="2" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+<text x="277" y="584" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">Local model</text>
+<rect x="368" y="576" width="14" height="10" rx="2" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+<text x="388" y="584" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">Gate decision</text>
+
+
+      </svg>

@@ -1,184 +1,188 @@
 # KosmischeCovers
 
-KosmischeCovers is an open-source machine learning project focused on generating psychedelic album cover art inspired by the 1970s German "kosmische" (cosmic) rock movement. The project provides a full pipeline for dataset preparation, data augmentation, model training, and inference using modern diffusion models. It is designed for researchers, artists, and hobbyists interested in generative art, music culture, and AI.
+[![Python](https://img.shields.io/badge/python-3.10%2B-blue?logo=python&logoColor=white)](https://www.python.org/)
+[![PyTorch](https://img.shields.io/badge/PyTorch-%E2%89%A52.0-ee4c2c?logo=pytorch&logoColor=white)](https://pytorch.org/)
+[![Diffusers](https://img.shields.io/badge/%F0%9F%A4%97%20Diffusers-%E2%89%A50.24-yellow)](https://github.com/huggingface/diffusers)
+[![Model on Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20model-kilbey1%2Fstoner--psych--lora-orange)](https://huggingface.co/kilbey1/stoner-psych-lora)
+[![Last commit](https://img.shields.io/github/last-commit/evemcgivern/KosmischeCovers)](https://github.com/evemcgivern/KosmischeCovers/commits/main)
+[![Security policy](https://img.shields.io/badge/security-policy-green)](SECURITY.md)
 
-**Key Features:**
-- Automated downloading of album cover datasets from public music databases (optional)
-- Robust data augmentation to expand and diversify training images
-- Hardware-aware training pipeline supporting NVIDIA GPUs, Apple Silicon, and CPUs
-- Fine-tuning of Stable Diffusion v1.5 using cross-attention layers for efficient adaptation
-- Easy-to-use scripts for training, validation, and inference
-- Example model and sample outputs available on [Hugging Face](https://huggingface.co/kilbey1/stoner-psych-lora)
+KosmischeCovers is an open-source machine learning project that generates psychedelic album cover art inspired by the 1970s German "kosmische" (cosmic) rock movement. It covers the full pipeline: dataset preparation, data augmentation, model training, and inference with a fine-tuned Stable Diffusion model. It is for researchers, artists, and hobbyists interested in generative art, music culture, and AI.
 
-**Use Cases:**
-- Generating new album cover art in the style of classic krautrock and psychedelic records
-- Experimenting with LoRA and cross-attention fine-tuning for diffusion models
-- Learning about end-to-end ML workflows for generative art
+## Samples
 
-**Get started:**
-Follow the step-by-step instructions in this repository to prepare your data, train your own model, and generate unique cosmic album covers!
-- **training.py**
-  Fine-tunes the Stable Diffusion v1.5 model using cross-attention training.
-- **test.py**
-  Utility script to verify image files and display their properties.
-- **api_test.py**
-  Tests connection to the Hugging Face API using your credentials.
+Images generated during training with the prompt
+`psychedelic stoner rock album cover, trippy, cosmic, detailed artwork` (30 steps).
 
-### Auxiliary Scripts
+| Epoch 1 | Epoch 5 | Epoch 10 |
+| :---: | :---: | :---: |
+| <img src="docs/samples/sample_epoch_1.png" width="250" alt="Sample after epoch 1"> | <img src="docs/samples/sample_epoch_5.png" width="250" alt="Sample after epoch 5"> | <img src="docs/samples/sample_epoch_10.png" width="250" alt="Sample after epoch 10"> |
 
-- **downloader.py** (OPTIONAL)
-  Downloads album cover images from sources like Discogs and MusicBrainz based on the provided `krautrock_list.csv` file. This script is only needed if you want to automatically build your dataset from the included album list rather than using your own album cover collection. If you already have album covers, you can skip this step entirely.
+These three images live in this repo, so you can see them without a Hugging Face account. The full set of ten is on the [model page](https://huggingface.co/kilbey1/stoner-psych-lora/tree/main/samples), which needs approved access (see [Pretrained model](#pretrained-model)).
 
-## Step-by-Step Setup Instructions
+## Key features
 
-1. **Clone the Repository**
+- Optional automated download of album cover datasets from public music databases
+- Data augmentation to expand and diversify training images
+- Hardware-aware training for NVIDIA GPUs, Apple Silicon, and CPUs
+- Fine-tuning of Stable Diffusion v1.5 through its cross-attention layers
+- Scripts for training, validation, and inference
 
-   ```bash
+## Pretrained model
 
-   git clone https://github.com/your-org/KosmischeCovers.git
-   cd KosmischeCovers
-```
+The trained model is at [`kilbey1/stoner-psych-lora`](https://huggingface.co/kilbey1/stoner-psych-lora) on Hugging Face.
 
-2. ***Set Up Environment***
-
-```python
-# Create a virtual environment (recommended)
-python -m venv venv
-
-# Activate the virtual environment
-# On macOS/Linux:
-source venv/bin/activate
-# On Windows:
-venv\Scripts\activate
-
-# Install dependencies
-pip install -r requirements.txt
-```
-
-3. ***Create Required Directories***
+The model is **gated**: open the model page, sign in, and click **Request access**. Access is approved by hand, so it can take a while. Once approved, log in locally and load it:
 
 ```bash
-mkdir -p data/covers
-mkdir -p data/album_covers
-mkdir -p data/augment/train
-mkdir -p data/augment/validation
+huggingface-cli login
 ```
-
-4. ***Configure API Access (Optional)***
-
-Create a .env file in the project root with your Hugging Face token:
-
-```bash
-echo "HF_TOKEN=your_huggingface_token_here" > .env
-```
-
-5. ***Run the Scripts in Order***
-
-## Step 1: Prepare your album cover images
-
-Place your album cover images in the album_covers directory.
-
-## Step 2: Run data augmentation
-
-```python
-python trainer.py
-```
-
-## Step 3: Create validation set
-
-```text
-# Manually move ~20% of the images from data/augment/train to data/augment/validation
-```
-
-## Step 4: Verify your dataset
-
-```bash
-python test.py
-```
-
-## Step 5: Train the model
-
-```bash
-python training.py
-```
-
-## User-Configurable Settings
-
-### In `trainer.py`
-
-- **`INPUT_DIR`**: Location of original album cover images
-  *Default:* `"data/album_covers"`
-- **`OUTPUT_DIR`**: Directory to save augmented images
-  *Default:* `"data/augment/train"`
-- **`AUG_PER_IMAGE`**: Number of augmentations to generate per original image
-  *Default:* `5`
-
-```python
-# Example of changing configuration
-INPUT_DIR = "your_custom_input_path"
-OUTPUT_DIR = "your_custom_output_path"
-AUG_PER_IMAGE = 10                          # Increase for more variety
-```
-
-### In `trainer.py`
-
-- **`INPUT_DIR`**: Location of original album cover images
-  *Default:* `"data/album_covers"`
-- **`OUTPUT_DIR`**: Directory to save augmented images
-  *Default:* `"data/augment/train"`
-- **`AUG_PER_IMAGE`**: Number of augmentations to generate per original image
-  *Default:* `5`
-
-```python
-# Example of changing configuration
-INPUT_DIR = "your_custom_input_path"
-OUTPUT_DIR = "your_custom_output_path"
-AUG_PER_IMAGE = 10                          # Increase for more variety
-```
-
-### In `dataloader.py`
-
-- **`BATCH_SIZE`**: Number of images processed at once
-  *Default:* `2`
-- **`NUM_WORKERS`**: Parallel file-loading threads
-  *Default:* `2`
-- **Image transformations**: Adjust crop size, normalization, and other preprocessing parameters as needed.
-
-### In 'training.py'
-
-- **`model_id`: Base model to fine-tune (default: "runwayml/stable-diffusion-v1-5")
-- **`output_dir`: Where to save the trained model (default: "models/stoner-psych-lora")
-- **`num_epochs`: Number of training epochs (default: 10)
-- **`learning_rate`: Learning rate for training (default: 1e-4)
-- **`lora_rank & lora_alpha`: LoRA parameters that control adaptation strength
-
-## Hardware Considerations
-
-- **NVIDIA GPUs (CUDA):** Ensure CUDA is properly installed for GPU acceleration.
-- **Apple Silicon (MPS):** Use PyTorch ≥ 2.0 to enable MPS support and aggressive memory management.
-- **CPU (fallback):** Training will work but expect significantly slower performance.
-
-## Using the Trained Model
-
-After training completes, you can use the model for inference:
 
 ```python
 from diffusers import StableDiffusionPipeline
 
 pipe = StableDiffusionPipeline.from_pretrained(
-  "models/stoner-psych-lora",
-  safety_checker=None
+    "kilbey1/stoner-psych-lora",
+    safety_checker=None,
 ).to("cuda")  # or "mps" / "cpu"
 
-image = pipe(
-  "cosmic stoner rock album cover",
-  num_inference_steps=25
-).images[0]
+image = pipe("psychedelic stoner rock album cover, cosmic artwork", num_inference_steps=30).images[0]
+image.save("cover.png")
+```
+
+If you would rather not wait, train your own with the steps below.
+
+<img src="docs/diagrams/model-access.svg" alt="Flowchart: choose the gated pretrained model (request access, wait for approval, log in) or train your own; both paths load a model and generate a cover." width="800">
+
+## Scripts
+
+| Script | What it does |
+| --- | --- |
+| `trainer.py` | Augments the original album covers into a larger training set |
+| `dataloader.py` | Loads the images for training (batch size, workers, transforms) |
+| `training.py` | Fine-tunes Stable Diffusion v1.5 with cross-attention training |
+| `test.py` | Checks the image files and prints their properties |
+| `api_test.py` | Tests the connection to the Hugging Face API with your credentials |
+| `fetcher/downloader.py` | **Optional.** Downloads album covers from Discogs and MusicBrainz using `fetcher/krautrock_list.csv`. Skip it if you already have your own covers. |
+
+## Setup
+
+1. **Clone the repository**
+
+   ```bash
+   git clone https://github.com/evemcgivern/KosmischeCovers.git
+   cd KosmischeCovers
+   ```
+
+2. **Create an environment and install dependencies**
+
+   ```bash
+   python -m venv venv
+   source venv/bin/activate      # Windows: venv\Scripts\activate
+   pip install -r requirements.txt
+   ```
+
+3. **Create the data directories**
+
+   ```bash
+   mkdir -p data/album_covers data/augment/train data/augment/validation
+   ```
+
+4. **Add your Hugging Face token (optional)**
+
+   ```bash
+   echo "HF_TOKEN=your_huggingface_token_here" > .env
+   ```
+
+## Train your own model
+
+<img src="docs/diagrams/training-pipeline.svg" alt="Pipeline: album covers are augmented by trainer.py, split into train and validation sets, verified with test.py, then training.py fine-tunes Stable Diffusion v1.5 and saves the model and epoch samples." width="800">
+
+1. **Add album covers.** Put your images in `data/album_covers`.
+2. **Augment them.**
+
+   ```bash
+   python trainer.py
+   ```
+
+3. **Create the validation set.** Move about 20% of the images from `data/augment/train` to `data/augment/validation`.
+4. **Check the dataset.**
+
+   ```bash
+   python test.py
+   ```
+
+5. **Train.**
+
+   ```bash
+   python training.py
+   ```
+
+   Samples are written to `models/stoner-psych-lora/samples/` after each epoch.
+
+## Settings
+
+### `trainer.py`
+
+| Setting | Meaning | Default |
+| --- | --- | --- |
+| `INPUT_DIR` | Original album covers | `data/album_covers` |
+| `OUTPUT_DIR` | Augmented images | `data/augment/train` |
+| `AUG_PER_IMAGE` | Augmentations per original image | `5` |
+
+### `dataloader.py`
+
+| Setting | Meaning | Default |
+| --- | --- | --- |
+| `BATCH_SIZE` | Images processed at once | `2` |
+| `NUM_WORKERS` | Parallel file-loading threads | `2` |
+
+Crop size, normalization, and other preprocessing are also set here.
+
+### `training.py`
+
+| Setting | Meaning | Default |
+| --- | --- | --- |
+| `model_id` | Base model to fine-tune | `runwayml/stable-diffusion-v1-5` |
+| `output_dir` | Where the trained model is saved | `models/stoner-psych-lora` |
+| `num_epochs` | Training epochs | `10` |
+| `learning_rate` | Learning rate | `1e-4` |
+| `lora_rank`, `lora_alpha` | Adaptation strength | `4`, `32` |
+
+## Hardware
+
+- **NVIDIA GPU (CUDA):** install CUDA for GPU acceleration.
+- **Apple Silicon (MPS):** use PyTorch 2.0 or newer.
+- **CPU:** works, but training is much slower.
+
+## Using a model you trained
+
+```python
+from diffusers import StableDiffusionPipeline
+
+pipe = StableDiffusionPipeline.from_pretrained(
+    "models/stoner-psych-lora",
+    safety_checker=None,
+).to("cuda")  # or "mps" / "cpu"
+
+image = pipe("cosmic stoner rock album cover", num_inference_steps=25).images[0]
 image.save("generated_cover.png")
+```
+
+## Tests
+
+```bash
+python -m pytest tests
 ```
 
 ## Troubleshooting
 
-- **Memory errors**: Reduce BATCH_SIZE in dataloader.py
-- **Slow training**: Check if hardware acceleration is acMissing files: Ensure all required directories are created
-- **API errors**: Verify your Hugging Face token in the .env file
+- **Memory errors:** lower `BATCH_SIZE` in `dataloader.py`.
+- **Slow training:** check that GPU acceleration is active (see Hardware).
+- **Missing files:** make sure all the data directories from Setup exist.
+- **API errors:** check the token in your `.env` file.
+- **"Gated repo" or 401 when loading the model:** request access on the model page, then run `huggingface-cli login`.
+
+## Security
+
+Report security problems privately. See [SECURITY.md](SECURITY.md).
