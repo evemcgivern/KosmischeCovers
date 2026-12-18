@@ -30,7 +30,7 @@ def rate_limited_request(url, params=None, headers=None, retries=3, delay=1):
 
             # Handle authentication error
             if response.status_code == 401:
-                print("❌ Authentication Error (401): Invalid or missing API credentials")
+                print("❌ Authentication Error (401): Invalid or missing Discogs token")
                 print(f"Response: {response.text}")
                 print("\nPlease check your Discogs token and make sure it's valid.")
                 return None
@@ -831,7 +831,7 @@ KNOWN_RELEASE_IDS.update({
 
 # Test function to verify Discogs API access
 def test_api_access():
-    """Test Discogs API access with current credentials"""
+    """Test Discogs API access with the current token"""
     print("\n=== Testing Discogs API Access ===\n")
 
     # Try making a simple request to test authentication
@@ -867,9 +867,8 @@ def test_api_access():
 # Before running the full process, test API access
 if not test_api_access():
     print("\n❌ IMPORTANT: Discogs API access failed!")
-    print("Please update your API credentials in the script.")
-    print("Visit https://www.discogs.com/settings/developers to register your application")
-    print("and get proper API credentials (consumer key and secret).")
+    print("Check that DISCOGS_TOKEN in your .env file is a valid Discogs personal access token.")
+    print("Create one at https://www.discogs.com/settings/developers")
     print("\nExiting script.")
     exit(1)
 
