@@ -1,0 +1,98 @@
+<svg viewBox="0 0 960 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="training-pipeline-title training-pipeline-desc">
+        <title id="training-pipeline-title">Training pipeline</title>
+        <desc id="training-pipeline-desc">Album covers are augmented, split into train and validation sets, verified, then used to fine-tune Stable Diffusion v1.5.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+
+          <!-- OPTIONAL: dot-pattern background. Uncomment the <pattern> and the second <rect> below if you want the dotted paper look. -->
+          <!--
+          <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+            <circle cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/>
+          </pattern>
+          -->
+        </defs>
+
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+        <!-- <rect width="100%" height="100%" fill="url(#dots)" opacity="0.55"/> -->
+
+        <path d="M90 134 V190" fill="none" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<path d="M714 134 V190" fill="none" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+<path d="M714 266 V330" fill="none" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<path d="M150 228 H186" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M306 228 H342" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M462 228 H498" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M618 228 H654" fill="none" stroke="#bf4520" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+<path d="M774 228 H810" fill="none" stroke="#bf4520" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+<rect x="30" y="70" width="120" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="30" y="70" width="120" height="64" rx="6" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
+<rect x="38" y="76" width="28" height="12" rx="2" fill="transparent" stroke="#5a6580" stroke-opacity="0.4" stroke-width="0.8"/>
+<text x="52" y="85" fill="#5a6580" fill-opacity="0.8" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">OPT</text>
+<text x="90.0" y="104.0" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">downloader.py</text>
+<text x="90.0" y="120.0" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Discogs · optional</text>
+<rect x="654" y="70" width="120" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="654" y="70" width="120" height="64" rx="6" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+<rect x="662" y="76" width="28" height="12" rx="2" fill="transparent" stroke="#5a6580" stroke-opacity="0.4" stroke-width="0.8"/>
+<text x="676" y="85" fill="#5a6580" fill-opacity="0.8" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">EXT</text>
+<text x="714.0" y="104.0" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Base model</text>
+<text x="714.0" y="120.0" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">SD v1.5 · HF</text>
+<rect x="30" y="190" width="120" height="76" rx="6" fill="#f5f5f5"/>
+<rect x="30" y="190" width="120" height="76" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+<rect x="38" y="196" width="28" height="12" rx="2" fill="transparent" stroke="#5a6580" stroke-opacity="0.4" stroke-width="0.8"/>
+<text x="52" y="205" fill="#5a6580" fill-opacity="0.8" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">01</text>
+<text x="90.0" y="230.0" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Album covers</text>
+<text x="90.0" y="246.0" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">data/album_covers</text>
+<rect x="186" y="190" width="120" height="76" rx="6" fill="#f5f5f5"/>
+<rect x="186" y="190" width="120" height="76" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<rect x="194" y="196" width="28" height="12" rx="2" fill="transparent" stroke="#2d3142" stroke-opacity="0.4" stroke-width="0.8"/>
+<text x="208" y="205" fill="#2d3142" fill-opacity="0.8" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">02</text>
+<text x="246.0" y="230.0" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">trainer.py</text>
+<text x="246.0" y="246.0" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">×5 augmentations</text>
+<rect x="342" y="190" width="120" height="76" rx="6" fill="#f5f5f5"/>
+<rect x="342" y="190" width="120" height="76" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+<rect x="350" y="196" width="28" height="12" rx="2" fill="transparent" stroke="#5a6580" stroke-opacity="0.4" stroke-width="0.8"/>
+<text x="364" y="205" fill="#5a6580" fill-opacity="0.8" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">03</text>
+<text x="402.0" y="230.0" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Split 80/20</text>
+<text x="402.0" y="246.0" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">manual · ~20% val</text>
+<rect x="498" y="190" width="120" height="76" rx="6" fill="#f5f5f5"/>
+<rect x="498" y="190" width="120" height="76" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<rect x="506" y="196" width="28" height="12" rx="2" fill="transparent" stroke="#2d3142" stroke-opacity="0.4" stroke-width="0.8"/>
+<text x="520" y="205" fill="#2d3142" fill-opacity="0.8" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">04</text>
+<text x="558.0" y="230.0" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">test.py</text>
+<text x="558.0" y="246.0" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">verify image files</text>
+<rect x="654" y="190" width="120" height="76" rx="6" fill="#f5f5f5"/>
+<rect x="654" y="190" width="120" height="76" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+<rect x="662" y="196" width="28" height="12" rx="2" fill="transparent" stroke="#bf4520" stroke-opacity="0.4" stroke-width="0.8"/>
+<text x="676" y="205" fill="#bf4520" fill-opacity="0.8" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">05</text>
+<text x="714.0" y="230.0" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">training.py</text>
+<text x="714.0" y="246.0" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">SD1.5 · 10 epochs</text>
+<rect x="810" y="190" width="120" height="76" rx="6" fill="#f5f5f5"/>
+<rect x="810" y="190" width="120" height="76" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+<rect x="818" y="196" width="28" height="12" rx="2" fill="transparent" stroke="#4f5d75" stroke-opacity="0.4" stroke-width="0.8"/>
+<text x="832" y="205" fill="#4f5d75" fill-opacity="0.8" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">06</text>
+<text x="870.0" y="230.0" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Trained model</text>
+<text x="870.0" y="246.0" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">output_dir</text>
+<rect x="654" y="330" width="120" height="64" rx="6" fill="#f5f5f5"/>
+<rect x="654" y="330" width="120" height="64" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+<rect x="662" y="336" width="28" height="12" rx="2" fill="transparent" stroke="#4f5d75" stroke-opacity="0.4" stroke-width="0.8"/>
+<text x="676" y="345" fill="#4f5d75" fill-opacity="0.8" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">OUT</text>
+<text x="714.0" y="364.0" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Epoch samples</text>
+<text x="714.0" y="380.0" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">samples/*.png</text>
+<line x1="30" y1="428" x2="930" y2="428" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+<text x="30" y="444" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">LEGEND</text>
+<rect x="110" y="436" width="14" height="10" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="130" y="444" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">Script</text>
+<rect x="195" y="436" width="14" height="10" rx="2" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+<text x="215" y="444" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">Data / manual step</text>
+<rect x="342" y="436" width="14" height="10" rx="2" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+<text x="362" y="444" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">Output</text>
+<rect x="427" y="436" width="14" height="10" rx="2" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+<text x="447" y="444" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">External</text>
+<rect x="522" y="436" width="14" height="10" rx="2" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="542" y="444" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">Optional</text>
+<rect x="617" y="436" width="14" height="10" rx="2" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+<text x="637" y="444" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">Focal</text>
+
+
+      </svg>
