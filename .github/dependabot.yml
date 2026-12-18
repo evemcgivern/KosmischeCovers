@@ -4,6 +4,9 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # Version updates off: they would raise the ">=" minimums every week.
+    # Security update pull requests are not affected by this limit.
+    open-pull-requests-limit: 0
   - package-ecosystem: github-actions
     directory: /
     schedule:
