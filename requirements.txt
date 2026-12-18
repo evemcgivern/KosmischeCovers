@@ -11,7 +11,7 @@ huggingface_hub>=0.20.3
 python-dotenv>=1.2.4
 
 # Image processing
-Pillow>=10.0.0
+Pillow>=13.0.0
 
 # Data processing and utilities
 tqdm>=4.65.0
