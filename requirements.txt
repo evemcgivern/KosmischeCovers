@@ -4,7 +4,7 @@ torchvision>=0.15.0
 diffusers>=0.24.0
 transformers>=4.30.0  # Required by diffusers for text encoding
 accelerate>=0.20.0    # Helps with diffusers model loading
-peft>=0.7.0           # Parameter-Efficient Fine-Tuning support for LoRA
+peft>=0.22.0           # Parameter-Efficient Fine-Tuning support for LoRA
 
 # Hugging Face Hub and environment variable support
 huggingface_hub>=0.20.3
