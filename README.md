@@ -191,6 +191,10 @@ python -m pytest tests
 - **API errors:** check the token in your `.env` file.
 - **"Gated repo" or 401 when loading the model:** request access on the model page, then run `huggingface-cli login`.
 
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to report bugs, send changes, and run the tests.
+
 ## License
 
 The code is released under the [MIT License](LICENSE). The album covers in `covers/` belong to their respective rights holders and are not covered by it.
